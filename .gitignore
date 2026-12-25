@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+env_local.ps1
+*.pem
+.DS_Store
+cdk.out/
