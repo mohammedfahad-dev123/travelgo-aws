@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | TravelGo</title>
+  <style>
+    :root {
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --line: rgba(255, 255, 255, 0.16);
+      --amber: #f59e0b;
+      --cyan: #22d3ee;
+      --rose: #f43f5e;
+      --green: #34d399;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(-45deg, #0b1120, #1e3a8a, #0e7490, #0b1120);
+      background-size: 400% 400%;
+      animation: drift 18s ease infinite;
+    }
+
+    @keyframes drift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.6);
+      border-bottom: 1px solid var(--line);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .bar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--amber), var(--cyan), var(--amber));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--cyan));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover { color: #fff; }
+    nav a:hover::after { width: 100%; }
+
+    /* ---------- Layout ---------- */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .panel {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    h1, h2, h3 { margin-top: 0; letter-spacing: 0.3px; }
+    p { line-height: 1.6; color: var(--muted); }
+
+    /* ---------- Toast message ---------- */
+    .toast {
+      display: inline-block;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fecdd3;
+      animation: pop 0.4s ease both;
+    }
+
+    /* ---------- Forms ---------- */
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    li form { margin: 0; }
+
+    input, select {
+      flex: 1 1 180px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--ink);
+      font-size: 0.98rem;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+
+    input::placeholder { color: #64748b; }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+      transform: translateY(-1px);
+    }
+
+    select option { background: #0f172a; }
+
+    button {
+      cursor: pointer;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--amber), #fb923c);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.5);
+      filter: brightness(1.08);
+    }
+
+    button:active { transform: scale(0.97); }
+
+    /* ---------- Lists as cards ---------- */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--glass-strong), var(--glass));
+      border: 1px solid var(--line);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    li:nth-child(2) { animation-delay: 0.08s; }
+    li:nth-child(3) { animation-delay: 0.16s; }
+    li:nth-child(4) { animation-delay: 0.24s; }
+    li:nth-child(5) { animation-delay: 0.32s; }
+
+    li:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.5);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(34, 211, 238, 0.15);
+    }
+
+    li button {
+      background: linear-gradient(135deg, var(--rose), #fb7185);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);
+      padding: 10px 18px;
+    }
+
+    /* ---------- Hero (used on the home page) ---------- */
+    .hero {
+      text-align: center;
+      padding: 56px 20px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--amber), var(--cyan), #fff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .hero p { font-size: 1.15rem; max-width: 620px; margin: 14px auto 28px; }
+
+    .cta {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(34, 211, 238, 0.45); }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .feature {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--glass);
+      border: 1px solid var(--line);
+      animation: fadeUp 0.7s ease both;
+      transition: transform 0.25s;
+    }
+
+    .feature:nth-child(2) { animation-delay: 0.12s; }
+    .feature:nth-child(3) { animation-delay: 0.24s; }
+    .feature:hover { transform: translateY(-6px); }
+    .feature .icon { font-size: 2rem; }
+    .feature h3 { margin: 10px 0 6px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Respect users who turn off motion in their system settings */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .panel { padding: 20px; }
+      nav a { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">TravelGo</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/search">Search</a>
+        <a href="/assistant">Assistant</a>
+        {% if logged_in %}
+          <a href="/dashboard">Dashboard</a>
+          <a href="/logout">Logout</a>
+        {% else %}
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% if message %}
+      <div class="toast">{{ message }}</div>
+    {% endif %}
+    <div class="panel">
+      {{ html|safe }}
+    </div>
+  </main>
+
+  <footer>TravelGo &middot; Buses, trains, flights and hotels in one place</footer>
+</body>
+</html>

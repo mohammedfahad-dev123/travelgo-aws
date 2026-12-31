@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-30T12:56:19",
+  "fields": [
+    "mode",
+    "operator",
+    "train_number",
+    "fare_class",
+    "source",
+    "destination",
+    "source_station",
+    "destination_station",
+    "departure",
+    "arrival",
+    "duration_min",
+    "distance_km",
+    "days_operating",
+    "price",
+    "price_source",
+    "details",
+    "data_year",
+    "source_dataset"
+  ],
+  "rules": [
+    "One record per bookable option. Missing values are null.",
+    "Train prices are 2023 fare snapshots. Bus prices are estimates.",
+    "Times are HH:MM local time. duration_min counts across midnight."
+  ]
+}
